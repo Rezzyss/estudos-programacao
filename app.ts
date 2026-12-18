@@ -1,6 +1,8 @@
 import fs from 'fs';
 import {Client} from "pg";
 import {readFileSync} from 'fs'
+import express from 'express';
+import {Request, Response} from 'express'
 
 const HOST = "localhost";
 const USERNAME = "postgres";
@@ -98,6 +100,39 @@ for (let ap=0; ap < arquivos.length; ap++) {
 
 }
 
+async function criarSetor (nome:string){
+
+     const setores = await client.query
+    (`Select id from "Setores"`);
+
+    const id = setores.rowCount +1
+
+     await client.query (`insert into "Setores" (id,nome) values ($1,$2);`,[id,nome]);
+
+     console.log("ok")
+
+}
+
+
+ await criarSetor ("TI")
+
+
+const server = express ()
+
+server.post ('/setor',  (request:Request, response:Response) => {
+    console.log ("Essa é a rota POST/setor")
+
+    response.send ("Hello world")
+
+})
+
+server.listen(3007, () =>{
+    console.log ("Servidor rodando")
+})
+
+
 
 
 await client.end()
+
+
